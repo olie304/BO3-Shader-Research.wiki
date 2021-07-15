@@ -35,6 +35,7 @@ Technique( "gbuffer" )
     }
     ps = PixelShader()
     {
+        // Say you didn't want to use a custom pixel shader, just do `source = "gbuffer_lit.hlsl"` in here
         source = "gbuffer_custom_lit_ps.hlsl"
     }
 }
