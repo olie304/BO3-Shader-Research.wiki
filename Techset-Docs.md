@@ -144,3 +144,20 @@ Technique("state1 state2 state3....") : "state1 state2 state3...."    // This ei
   <br>Example: `state = "replace + depth"`
 ## Technique Template
 Not sure what this is used for but it seems to have the same syntax and properties as Techniques. Just it is called `TechniqueTemplate`
+# States
+States seem to choose the overall rendering flags depending on the states selected
+## BlendState
+Chooses the blending flags
+<br>**Available Properties:**
+  * colorBlendFunc
+  <br>Blending function can be one of [disable, add, ]
+  * colorBlendFunc
+  <br>Blending function can be one of [disable, add, ]
+
+## StencilState
+## State
+# Misc
+## Globals
+## Usage
+## RenderFlags
+## PrimitiveType
