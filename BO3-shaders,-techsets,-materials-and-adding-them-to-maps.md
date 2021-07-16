@@ -56,7 +56,7 @@ float2( "glossRange" )
 }
 ```
 
-now if you define a variable `float2 glossRange;` in the root scope of the shader you can then do `glossRange.x` to access `glossRangeMin` and `glossRange.y` to access `glossRangeMax`.
+now if you define a variable `float2 glossRange;` in the root scope of the shader, you can then do `glossRange.x` to access `glossRangeMin` and `glossRange.y` to access `glossRangeMax`.
 
 **Note:** This works with textures and samplers too but, you need the proper bindings on the shader end e.g.:
 ```HLSL
