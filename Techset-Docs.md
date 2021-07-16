@@ -111,3 +111,36 @@ image = Image( <colorMap05, $white_diffuse> )
 <br>**Available Properties:**
   * map
   <br>Main image path (String)
+# Techniques and Technique Templates
+Techniques are what determine which shaders are used during different lighting states. Not too sure how this works, specifically which lighting states go to what and how multiple states in one technique works...
+## Technique
+### Syntax:
+```C++
+Technique("state1 state2 state3....")
+{
+   property0 = j
+   ...
+}
+Technique("state1 state2 state3....") : "state1 state2 state3...."    // This either makes it extend or fallback to the states in the second half, not sure which.
+{
+   property0 = j
+   ...
+}
+```
+<br>**Available Properties:**
+  * source
+  <br>The base name for a shader to be used e.g. no ps or vs or anything (String)
+  * vs
+  <br>The Vertex Shader (String) or (VertexShader())
+  * ps
+  <br>The Pixel Shader (String) or (PixelShader())
+  * gs
+  <br>The Geometry Shader (String) or (GeometryShader())
+  * defines
+  <br>Not sure but, I think it defines preprocessor directors to compile the shader with (String array?)
+  <br>Example: `defines += "GENERATE_MOTION_VECTOR"` sets the directive `GENERATE_MOTION_VECTOR`. I guess if you just assign it, the other directives will be erased
+  * state
+  <br>Unknown. Sets the next state maybe?
+  <br>Example: `state = "replace + depth"`
+## Technique Template
+Not sure what this is used for but it seems to have the same syntax and properties as Techniques. Just it is called `TechniqueTemplate`
