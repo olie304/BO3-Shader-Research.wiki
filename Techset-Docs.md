@@ -1,10 +1,22 @@
 # Constants
 Constants define values and resources for the shader. The constants are stored in the GDT file.
-### Usage:
+<br>**Note:** Primitive values stored in the GDT are accessed exactly like `<property_name>`. An example of this is:
 ```C++
-<ConstantType>("<constant name>") { property = x }
-<ConstantType>("<constant name>").property = x;
-<ConstantType>("propertyValue0", "propertyValue1", "propertyValue2", ...)      ??? Unsure about this one
+tile = <tileColor>
+```
+which accesses the value `tileColor` from the GDT. Otherwise some unmodifiable constants can be hardcoded into the techset.
+### Syntax:
+```C++
+ConstantType("constant name")
+{ 
+    property0 = j
+    property1 = k
+}
+
+ConstantType("constant name").property0 = j
+ConstantType("constant name").property1 = k
+
+ConstantType("propertyValue0", "propertyValue1", "propertyValue2", ...)      ??? Unsure about this one
 ```
 ## Constant Types:
 ### Base
@@ -36,7 +48,7 @@ Texture resource
 Color value
 <br>**Available Properties:**
   * value
-  <br>Linear color values separated by spaces or srgb values with srgb_to_linear(<values>) (String)
+  <br>Linear color values separated by spaces or srgb values with srgb_to_linear("1.0 0.5 0.1 1") (String)
 ### Bool
 Boolean value
 <br>**Available Properties:**
