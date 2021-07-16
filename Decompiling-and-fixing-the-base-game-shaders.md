@@ -1,6 +1,6 @@
 These instructions are for the decompiler found here: https://github.com/etnlGD/HLSLDecompiler. Other decompilers in the future could possibly make this process easier, but right now shader decompilers are really low level and barely give any readable and working output. This one will produce code that is at least 99% functional but is no more readable than asm.
 
-This will work on all vertex and pixel shaders, I have not yet really messed around with the fx or compute shaders.
+This will work on all basic vertex and pixel shaders (Like the ones in geometry), I have not yet really messed around with the fx or compute shaders.
 
 ### Step 1: Decompiling
 Decompile and disassemble the shader. To do this run `./cmd_Decompiler.exe -D <compiled shader>` and then `./cmd_Decompiler.exe -d <compiled shader>`
