@@ -42,3 +42,35 @@ Technique( "gbuffer" )
 ```
 
 To get a test material set up I recommend copying the `geometry/lit.techsetdef` and decompiling and modifying `gbuffer_lit_vs.hlsl` and `gbuffer_lit_ps.hlsl` and then making the above changes to the techset. You do not need the full path of the shader, if it is in the correct directory it will be detected by the linker.
+
+
+# User defined Shader Globals/constants
+Shader globals are constant values set by the table in a material's GDT and defined by the techset. I'm not sure what happens if you add custom keys to the GDT but, most of the keys in a basic GDT file with one material should be available. Some examples of keys or properties are like "cg00_w" or "glossRangeMin".
+
+The keys and values in the GDT are used by the techset to create the constant values sent to the shader. For an example, if you want to have access to `glossRangeMin` and `glossRangeMax` in the shader you could do:
+```C++
+float2( "glossRange" )
+{
+    x = <glossRangeMin>
+    y = <glossRangeMax>
+}
+```
+
+now if you define a variable `float2 glossRange;` in the root scope of the shader you can then do `glossRange.x` to access `glossRangeMin` and `glossRange.y` to access `glossRangeMax`.
+This works with textures and samplers too, you just need to have proper variable definitions on both ends.
+
+If you want to be able to edit your constants in APE, then you need to define a tweak like this:
+```C++
+float2( "glossRange" )
+{
+    x = <glossRangeMin>
+    y = <glossRangeMax>
+    tweak = Tweak()
+    {
+        category  = "Specular and Gloss"
+        title     = "Gloss Range"
+        sortindex = "45"
+     }
+}
+```
+APE will automatically register any constants you have with the tweak and select the correct types. To see more about what you can do with the constants look at some of the pre-made techsets.
