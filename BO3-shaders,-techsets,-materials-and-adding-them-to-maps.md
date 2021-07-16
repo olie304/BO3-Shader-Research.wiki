@@ -57,7 +57,12 @@ float2( "glossRange" )
 ```
 
 now if you define a variable `float2 glossRange;` in the root scope of the shader you can then do `glossRange.x` to access `glossRangeMin` and `glossRange.y` to access `glossRangeMax`.
-This works with textures and samplers too, you just need to have proper variable definitions on both ends.
+
+**Note:** This works with textures and samplers too but, you need the proper bindings on the shader end e.g.:
+```HLSL
+SamplerState colorSampler : register(s1);
+Texture2D<float4> colorMap : register(t0);
+```
 
 If you want to be able to edit your constants in APE, then you need to define a tweak like this:
 ```C++
