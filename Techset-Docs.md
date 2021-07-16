@@ -86,3 +86,28 @@ Single float
   <br>Value (Float)
   * w
   <br>Value (Float)
+## Sub-Constant Types:
+### Tweak()
+Contains information for displaying the tweak
+<br>**Available Properties:**
+  * category
+  <br>Which category to place under (String)
+  * title
+  <br>Display name (String)
+  * sortindex
+  <br>Position in category to place tweak (Int)
+  * range
+  <br>Limits input min and max amount and increment amount. Multiple comma separated strings with floats e.x. `range = "0.0, "1.0", "0.1"` for min of 0, max of 1 and 0.1 increments.
+  * color
+  <br>Not sure but probably adds a color wheel (Boolean)
+### Image()
+Contains image information for textures
+<br><br>**Alternate Syntax:**
+```C++
+Image( "primaryImage", "fallbackImage" )
+// e.x.
+image = Image( <colorMap05, $white_diffuse> )
+```
+<br>**Available Properties:**
+  * map
+  <br>Main image path (String)
