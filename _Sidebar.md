@@ -4,3 +4,4 @@
 ### Part 3: [Decompiling and fixing the base game shaders](./Decompiling-and-fixing-the-base-game-shaders)
 ## Docs
 ### [Techset Docs](https://github.com/olie304/BO3-Shader-Research/wiki/Techset-Docs)
+### [Mod tools asset cache](https://github.com/olie304/BO3-Shader-Research/wiki/Mod-tools-asset-cache)
