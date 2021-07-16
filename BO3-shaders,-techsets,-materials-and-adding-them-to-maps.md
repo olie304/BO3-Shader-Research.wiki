@@ -47,7 +47,7 @@ To get a test material set up I recommend copying the `geometry/lit.techsetdef` 
 # User defined Shader Globals/constants
 Shader globals are constant values set by the table in a material's GDT and defined by the techset. I'm not sure what happens if you add custom keys to the GDT but, most of the keys in a basic GDT file with one material should be available. Some examples of keys or properties are like "cg00_w" or "glossRangeMin".
 
-The keys and values in the GDT are used by the techset to create the constant values sent to the shader. For an example, if you want to have access to `glossRangeMin` and `glossRangeMax` in the shader you could do:
+The keys and values in the GDT are used by the techset to create the constant values sent to the shader. For an example, if you want to have access to `glossRangeMin` and `glossRangeMax` in the shader you could do this in your techset:
 ```C++
 float2( "glossRange" )
 {
