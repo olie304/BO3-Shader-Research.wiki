@@ -23,7 +23,7 @@ ConstantType("propertyValue0", "propertyValue1", "propertyValue2", ...)      ???
 Base type, all constant types inherit these features.
 <br>**Available Properties:**
   * tweak
-  <br>Defines a tweak to visually represent the property in the editor. (Tweak())
+  <br>Defines a tweak to visually represent the property in the editor. ([Tweak](#tweak))
 ### Sampler
 Texture sampler
 <br>**Available Properties:**
@@ -39,7 +39,7 @@ Texture resource
   * ref
   <br>Unknown (Boolean)
   * image
-  <br>Image obj (Image())
+  <br>Image ([Image](#image))
   * semantic
   <br>Unknown (String)
   * usage
