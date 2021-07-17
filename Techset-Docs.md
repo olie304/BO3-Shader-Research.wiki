@@ -163,4 +163,12 @@ Chooses the blending flags
 ## RenderFlags
 ## PrimitiveType
 # Compute Shaders
-Compute shaders are in files similar to techsets called `.csdef` files. I think the only thing allowed is a `ComputeShader()` definition which behaves like and has similar properties to `VertexShader()` and `PixelShader()` but, it is not placed in a technique. Instead it inherits some properties from techniques like `defines`. 
+Compute shaders are in files similar to techsets called `.csdef` files. I think the only thing allowed is a `ComputeShader()` definition which behaves like and has similar properties to `VertexShader()` and `PixelShader()` but, it is not placed in a technique. Instead it inherits some properties from techniques like `defines`.
+## Syntax:
+```C++
+ComputeShader("shader name??")
+{
+    property0 = j
+    ....
+}
+```
