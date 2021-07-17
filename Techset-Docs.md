@@ -137,8 +137,9 @@ Technique("state1 state2 state3....") : "state1 state2 state3...."    // This ei
   * gs
   <br>The Geometry Shader (String) or (GeometryShader())
   * defines
-  <br>Not sure but, I think it defines preprocessor directors to compile the shader with (String array?)
-  <br>Example: `defines += "GENERATE_MOTION_VECTOR"` sets the directive `GENERATE_MOTION_VECTOR`. I guess if you just assign it, the other directives will be erased
+  <br>I think it defines preprocessor directors to compile the shader with (String array?)
+  <br>Example: `defines += "GENERATE_MOTION_VECTOR"` sets the directive `GENERATE_MOTION_VECTOR`
+  <br>Second Example: `defines = "USE_COLOR_SPEC", "USE_COLOR_TINT", "CHARACTER_CUSTOMIZATION", "NO_VERT_COLOR"`
   * state
   <br>Unknown. Sets the next state maybe?
   <br>Example: `state = "replace + depth"`
@@ -161,3 +162,5 @@ Chooses the blending flags
 ## Usage
 ## RenderFlags
 ## PrimitiveType
+# Compute Shaders
+Compute shaders are in files similar to techsets called `.csdef` files. I think the only thing allowed is a `ComputeShader()` definition which behaves like and has similar properties to `VertexShader()` and `PixelShader()` but, it is not placed in a technique. Instead it inherits some properties from techniques like `defines`. 
