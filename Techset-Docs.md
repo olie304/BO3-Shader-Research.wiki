@@ -168,7 +168,7 @@ Compute shaders are in files similar to techsets called `.csdef` files. I think 
 ```C++
 ComputeShader("shader name??")
 {
-    property0 = j
-    ....
+    source = "shader name.hlsl"
+    defines = ....
 }
 ```
