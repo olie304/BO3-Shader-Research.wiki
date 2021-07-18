@@ -1,6 +1,6 @@
 These instructions are for the decompiler found here: https://github.com/etnlGD/HLSLDecompiler. Other decompilers in the future could possibly make this process easier, but right now shader decompilers are really low level and barely give any readable and working output. This one will produce code that is at least 99% functional but is no more readable than asm.
 
-This will work on all basic vertex and pixel shaders (Like the ones in geometry), I have not yet really messed around with the fx or compute shaders.
+This will work on all basic vertex and pixel shaders (Like the ones in geometry), I have not yet really messed around with the fx or compute shaders. Note that there are things similar to the errors described below which are not quite the same as what this guide shows how to fix. For any variations of things saying "manual fix required" check out [Microsoft's docs](https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx9-graphics-reference-asm). If you still cannot figure it out, leave an issue and I will see if I can fix it and extend the guide.
 
 ### Step 1: Decompiling
 Decompile and disassemble the shader. To do this run `./cmd_Decompiler.exe -D <compiled shader>` and then `./cmd_Decompiler.exe -d <compiled shader>`
