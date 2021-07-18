@@ -145,7 +145,7 @@ Single float
   <br>Value (Float)
 ## Sub-Constant Types:
 ### Tweak()
-Contains information for displaying the tweak
+Contains information for displaying the tweak. Tweaks are the sliders, fields and text boxes in APE which allow you to modify the constants from the mod tools.
 ### Syntax:
 ```C++
 Tweak() {}
