@@ -317,11 +317,13 @@ Chooses the blending flags
 # Misc
 ## Globals
 <br>**Available Properties:**
+  * displayName
+  <br>Display name of material in mod tools
+  * category
+  <br>Category to place material under in mod tools
   * renderFlags
   <br>Unknown (Space separated string) or (RenderFlags())
   <br>Example: `renderFlags = "lit transparent distortion"`
-  * category
-  <br>Category to place material under in APE
   * availablePrefixes
   <br>Unknown (String)
   <br>Example: `availablePrefixes = "mc/ mcs/ wc/"`
@@ -329,6 +331,28 @@ Chooses the blending flags
   <br>Maybe it only allows it to be rendered in-game? (Boolean)
 ## Usage
 ## RenderFlags
+<br>**Syntax:**
+```C++
+RenderFlags()
+{
+    property0 = j
+    ....
+}
+RenderFlags() : "spaced list of flags"
+{
+    property0 = j
+    ....
+}
+// e.x. renderFlags = RenderFlags() : "lit deferred opaque" { isOccluder = false }
+```
+<br>**Known list of flags:**
+  * lit
+  * deferred
+  * semi
+  * opaque
+  * nocull
+  * animating
+  * transparent
 <br>**Available Properties:**
   * is2D
   <br>Unknown (Boolean)
