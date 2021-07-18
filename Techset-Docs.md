@@ -1,20 +1,31 @@
 # Constants
-Constants define values and resources for the shader. The constants are stored in the GDT file.
+Constants define values and resources for the shader. The constants are stored in the GDT file.<br>
 <br>**Note:** Primitive values stored in the GDT are accessed exactly like `<property_name>`. An example of this is:
 ```C++
 tile = <tileColor>
 ```
-which accesses the value `tileColor` from the GDT. Otherwise some unmodifiable constants can be hardcoded into the techset.
+which accesses the value `tileColor` from the GDT. Otherwise some unmodifiable constants can be hardcoded into the techset.<br>
 <br>**Note:** It seems like the mod tools will evaluate some strings containing more complicated stuff such as:
 ```C++
+// /include/flag_base.techsetdef
 float2( "wind1Parms" )
 {
     value = "float2( cos( radians( <gFoamScrollAngle0> ) ), sin( radians( <gFoamScrollAngle0> ) ) )"
 }
 // or
+// /include/micro_tile_mix_base.techsetdef
 Color( "colorTint1" )
 {
     value = "srgb_to_linear( <colorTint1> )"
+}
+// or
+// /include/water_shore_base.techsetdef
+float4("controlVar0")
+{
+    x = "2.0 / (<cg14_x> * <cg14_x>) - 2.0"
+    y = "2.0 / (<cg14_y> * <cg14_y>) - 2.0"
+    z = "((1.000293 - <cg14_w>) / (1.000293 + <cg14_w>))*((1.000293 - <cg14_w>) / (1.000293 + <cg14_w>))"
+    w = "1.0 - (((1.000293 - <cg14_w>) / (1.000293 + <cg14_w>))*((1.000293 - <cg14_w>) / (1.000293 + <cg14_w>)))"
 }
 ```
 I'm not really sure what the full syntax on that is or what is really allowed though.
@@ -124,6 +135,7 @@ Tweak("Category", "Title", "Sort Index (int)") {}
   <br>Default values for the tweak (String array)
   <br>Example:
   ```C++
+  // /sw4/sw4_2d_heatmap.techsetdef
   float4( "HeatmapColor" )
   {
       x     = <cg05_x>
@@ -165,6 +177,11 @@ Technique("state1 state2 state3....")
    property0 = j
    ...
 }
+Technique("state1", "state2", "state3", ....)  // This might actually try to use state 1 and then fall back to the next state? And example I found has both lit and unlit in 'fullscreen/cinematic_mp4_add.techsetdef'....
+{
+   property0 = j
+   ...
+}
 Technique("state1 state2 state3....") : "state1 state2 state3...."    // This either makes it extend or fallback to the states in the second half, not sure which.
 {
    property0 = j
@@ -196,10 +213,12 @@ All the shader types share the same syntax and some properties (excluding comput
 ### Syntax:
 ```C++
 Shader() {}
-Shader("decl name") {}  // e.x.  VertexShader("vs_generic") {}
+Shader("decl name") {}  // e.x.  PixelShader("ps_sky") {}
+Shader() : "decl name" {}  // e.x.  VertexShader() : "vs_sky" {}
 ```
 An important thing to note is that I think some constant properties can be defined inside the shader rather than outside the technique. For an example:
 ```C++
+// /include/extracam_base.techsetdef
 ps = PixelShader()
 {
 #if TOOLSGFX != "1"
@@ -225,10 +244,12 @@ In this example `extracamTexture1` through 4 and `extracamSampler` are available
   * vertexDecl
   <br>The decl name for the shader (String)
   <br>Example: `vertexDecl = "generic"`
+  <br>Known decl types: generic, sky
 ## PixelShader()
   * pixelDecl
   <br>The decl name for the shader (String)
   <br>Example: `pixelDecl = "generic"`
+  <br>Known decl types: generic, sky
 ## GeometryShader()
 ## ComputeShader()
 Compute shaders are in files similar to techsets called `.csdef` files. I think the only thing allowed is a `ComputeShader()` definition which behaves like and has similar properties to `VertexShader()` and `PixelShader()` but, it is not placed in a technique. Instead it inherits some properties from techniques like `defines`.
@@ -246,50 +267,98 @@ States seem to choose the overall rendering flags depending on the states select
 Chooses the blending flags
 <br>**Available Properties:**
   * colorBlendFunc
-  <br>Blending function can be one of [disable, add, ]
+  <br>Blending function can be one of [disable, add, ] (Incomplete, needs more values)
   * colorBlendSrc
-  <br>Blending function source, can be one of [srcAlpha, One, ]
+  <br>Blending function source, can be one of [srcAlpha, One, zero, ] (Incomplete, needs more values)
   * colorBlendDst
-  <br>Blending function destination, can be one of [invSrcAlpha, Zero, ]
+  <br>Blending function destination, can be one of [invSrcAlpha, One, Zero, ] (Incomplete, needs more values)
   * alphaBlendFunc
-  <br>Alpha blend function, can be one of [disable, add, ]
+  <br>Alpha blend function, can be one of [disable, add, ] (Incomplete, needs more values)
   * alphaBlendSrc
-  <br>Alpha blend function source, can be one of [srcAlpha, One, ]
+  <br>Alpha blend function source, can be one of [srcAlpha, One, Zero, ] (Incomplete, needs more values)
   * alphaBlendDst
-  <br>Alpha blend function destination, can be one of [invSrcAlpha, Zero, ]
+  <br>Alpha blend function destination, can be one of [invSrcAlpha, One, Zero, ] (Incomplete, needs more values)
   * writeChannels
   <br>Channels to blend (String)
   <br>Example: `writeChannels = "rba"`
 
 ## StencilState
+<br>**Available Properties:**
+  * enable
+  <br>Probably enables the stencil feature (Boolean)
+  * func
+  <br>Stencil function to use. One of [Equal, Always, ] (Incomplete, needs more values)
+  * opFail
+  <br>Result fail. One of [Keep, Replace, ] (Incomplete, needs more values)
+  * opPass
+  <br>Result pass. One of [Keep, Replace, ] (Incomplete, needs more values)
+  * opZFail
+  <br>Result Zfail. One of [Keep, Replace, ] (Incomplete, needs more values)
 ## State
 <br>**Available Properties:**
   * cull
-  <br>Faces to cull (String) Sides: ["None", "back", "front"]
+  <br>Faces to cull (String) Sides: ["None", "back", "front"] (Incomplete, needs more values)
   <br>Example: `cull = "back"`
   * polygonOffset
   <br>Unknown
   <br>Example: `polygonOffset  = "static decal"`
+  * depthTest
+  <br>Depth test value. One of: [less, Always, Disable, LessEqual, Equal] (Incomplete, needs more values)
+  * depthWrite
+  <br>Turn on depth write (Boolean)
+  * stencilFront
+  <br>Unknown (String)
+  <br>Example: `stencilFront = "write stencil"`
+  * stencilBack
+  <br>Unknown (String)
+  <br>Example: `stencilBack = "match ref"`
+  * stencilRef
+  <br>Probably the stencil id (int)
 # Misc
 ## Globals
 <br>**Available Properties:**
   * renderFlags
-  <brUnknown (Space separated string) or (RenderFlags())
+  <br>Unknown (Space separated string) or (RenderFlags())
+  <br>Example: `renderFlags = "lit transparent distortion"`
   * category
   <br>Category to place material under in APE
   * availablePrefixes
   <br>Unknown (String)
+  <br>Example: `availablePrefixes = "mc/ mcs/ wc/"`
+  * gameOnly
+  <br>Maybe it only allows it to be rendered in-game? (Boolean)
 ## Usage
 ## RenderFlags
 <br>**Available Properties:**
   * is2D
-  <brUnknown (Boolean)
+  <br>Unknown (Boolean)
   * forFX
-  <brUnknown (Boolean)
+  <br>Unknown (Boolean)
   * isEmissive
-  <brUnknown (Boolean)
+  <br>Unknown (Boolean)
   * isTransparent
-  <brUnknown (Boolean)
+  <br>Unknown (Boolean)
   * isOpaque
-  <brUnknown (Boolean)
+  <br>Unknown (Boolean)
+  * needCurrentResolve
+  <br>Unknown (Boolean)
+  * needCurrentDepthResolve
+  <br>Unknown (Boolean)
+  * needOpaqueResolve
+  <br>Unknown (Boolean)
+  * needOpaqueDepthResolve
+  <br>Unknown (Boolean)
+  * isOccluder
+  <br>Unknown (Boolean)
+  * requiresPrepass
+  <br>Unknown (Boolean)
+  * castsShadows
+  <br>Unknown (Boolean)
+  * noDuplicate
+  <br>Unknown (Boolean)
+  * postBlur
+  <br>Unknown (Boolean)
+  * isWater
+  <br>Unknown (Boolean)
+
 ## PrimitiveType
