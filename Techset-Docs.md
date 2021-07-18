@@ -1,3 +1,29 @@
+# Index
+  * [General syntax](#general-syntax)
+  * [Constants](#constants)
+    * [Constant Types](#constant-types)
+    * [Sub-Constant Types](#sub-constant-types)
+      * [Tweak()](#tweak)
+      * [Image()](#image)
+  * [Techniques](#techniques-and-technique-templates)
+  * [Shaders](#shaders)
+    * [VertexShader()](#vertexshader)
+    * [PixelShader()](#pixelshader)
+    * [GeometryShader()](#geometryshader)
+    * [ComputeShader()](#computeshader)
+  * [States](#states)
+    * [BlendState()](#blendstate)
+    * [StencilState()](#stencilstate)
+    * [State()](#state)
+  * [Misc](#misc)
+    * [Globals()](#globals)
+    * [Usage()](#usage)
+    * [RenderFlags()](#renderflags)
+    * [PrimitiveType()](#primitivetype)
+
+***
+# General syntax
+The syntax for techsets seems really weird and I'm not entirely sure how it works. It seems like names placed inside <> are evaluated to GDT values, stuff placed inside "" are evaluated to the proper type for the field in question, arrays or lists are made with `"item1", "item2", ....` and various other odd things. There even seems to be a select few mathematical expressions and functions that can be placed into "" along with other data to make various calculations. See rest of docs for more details.
 # Constants
 Constants define values and resources for the shader. The constants are stored in the GDT file.<br>
 <br>**Note:** Primitive values stored in the GDT are accessed exactly like `<property_name>`. An example of this is:
@@ -47,7 +73,7 @@ ConstantType("propertyValue0", "propertyValue1", "propertyValue2", ...)      ???
 Base type, all constant types inherit these features.
 <br>**Available Properties:**
   * **tweak**
-  <br>Defines a tweak to visually represent the property in the editor. ([Tweak](#tweak))
+  <br>Defines a tweak to visually represent the property in the editor. ([Tweak()](#tweak))
   * **value**
   <br>Directly sets the value to something
 ### Sampler
@@ -65,7 +91,7 @@ Texture resource
   * **ref**
   <br>Unknown (Boolean)
   * **image**
-  <br>Image ([Image](#image))
+  <br>Image ([Image()](#image))
   * **semantic**
   <br>Unknown (String)
   * **usage**
@@ -133,7 +159,7 @@ Tweak("Category", "Title", "Sort Index (int)") {}
   * **sortindex**
   <br>Position in category to place tweak (Int)
   * **range**
-  <br>Limits input min and max amount and increment amount. Multiple comma separated strings with floats e.x. `range = "0.0, "1.0", "0.1"` for min of 0, max of 1 and 0.1 increments.
+  <br>Limits input min and max amount and increment amount. Multiple comma separated strings with the corresponding type e.x. (for float type) `range = "0.0, "1.0", "0.1"` for min of 0, max of 1 and 0.1 increments.
   * **color**
   <br>Not sure but probably adds a color wheel (Boolean)
   * **default**
@@ -197,11 +223,11 @@ Technique("state1 state2 state3....") : "state1 state2 state3...."    // This ei
   * source
   <br>The base name for a shader to be used e.g. no ps or vs or anything (String)
   * **vs**
-  <br>The Vertex Shader (String) or (VertexShader())
+  <br>The Vertex Shader (String) or ([VertexShader()](#vertexshader))
   * **ps**
-  <br>The Pixel Shader (String) or (PixelShader())
+  <br>The Pixel Shader (String) or ([PixelShader()](#pixelshader))
   * **gs**
-  <br>The Geometry Shader (String) or (GeometryShader())
+  <br>The Geometry Shader (String) or ([GeometryShader()](#geometryshader))
   * **defines**
   <br>I think it defines preprocessor directors to compile the shader with (String array?)
   <br>Example: `defines += "GENERATE_MOTION_VECTOR"` sets the directive `GENERATE_MOTION_VECTOR`
@@ -362,7 +388,7 @@ Globals are needed at the top of your techset in order for them to appear in the
   * **category**
   <br>Category to place material under in mod tools
   * **renderFlags**
-  <br>Unknown (Space separated string) or (RenderFlags()).
+  <br>Unknown (Space separated string) or ([RenderFlags()](#renderflags)).
   <br>Example: `renderFlags = "lit transparent distortion"`
   * **availablePrefixes**
   <br>Unknown (String)
@@ -370,6 +396,36 @@ Globals are needed at the top of your techset in order for them to appear in the
   * **gameOnly**
   <br>Maybe it only allows it to be rendered in-game? (Boolean)
 ## Usage()
+Not sure what Usage does or how it works. It must be specifying what types of texture maps are needed to something.
+<br>**Available Properties:**
+  * **colorMap**
+  <br>Unknown (Boolean)
+  * **normalMap**
+  <br>Unknown (Boolean)
+  * **specularMap**
+  <br>Unknown (Boolean)
+  * **glossMap**
+  <br>Unknown (Boolean)
+  * **aoMap**
+  <br>Unknown (Boolean)
+  * **detailMap**
+  <br>Unknown (Boolean)
+  * **camoMaskMap**
+  <br>Unknown (Boolean)
+  * **doNotDrop**
+  <br>Unknown (Boolean)
+  * **normalOverrideMap**
+  <br>Unknown (Boolean)
+  * **glossOverrideMap**
+  <br>Unknown (Boolean)
+  * **overrideMap**
+  <br>Unknown (Boolean)
+  * **flowMap**
+  <br>Unknown (Boolean)
+  * **effectMap**
+  <br>Unknown (Boolean)
+  * **revealMap**
+  <br>Unknown (Boolean)
 ## RenderFlags()
 Render flags probably provide a higher level way of adjusting the rendering states
 ### Syntax:
