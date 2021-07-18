@@ -115,7 +115,7 @@ Single float
 ## Sub-Constant Types:
 ### Tweak()
 Contains information for displaying the tweak
-<br>**Syntax:**
+### Syntax:
 ```C++
 Tweak() {}
 Tweak("Category", "Title", "Sort Index (int)") {}
@@ -253,7 +253,7 @@ In this example `extracamTexture1` through 4 and `extracamSampler` are available
 ## GeometryShader()
 ## ComputeShader()
 Compute shaders are in files similar to techsets called `.csdef` files. I think the only thing allowed is a `ComputeShader()` definition which behaves like and has similar properties to `VertexShader()` and `PixelShader()` but, it is not placed in a technique. Instead it inherits some properties from techniques like `defines`.
-## Syntax:
+### Syntax:
 ```C++
 ComputeShader("shader name??")
 {
@@ -331,7 +331,7 @@ Chooses the blending flags
   <br>Maybe it only allows it to be rendered in-game? (Boolean)
 ## Usage
 ## RenderFlags
-<br>**Syntax:**
+### Syntax:
 ```C++
 RenderFlags()
 {
@@ -353,7 +353,8 @@ RenderFlags() : "spaced list of flags"
   * nocull
   * animating
   * transparent
-<br>**Available Properties:**
+
+**Available Properties:**
   * is2D
   <br>Unknown (Boolean)
   * forFX
