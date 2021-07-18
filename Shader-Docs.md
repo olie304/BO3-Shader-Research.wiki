@@ -1,8 +1,11 @@
 # About
 This page will be dedicated to identifying what the input and output parameters are for various shaders are as well as, the various resources that should be included in shaders for various render techniques and preprocessor flags. At the moment I don't have a lot of that kind of information :/
 
+# Game Script MapShaderConstant()
+You can actually use the [MapShaderConstant()](http://jbird632.com/index.html?functionId(825)) built-in function to set the shader contants. I see a lot of scripts set stuff in the `GpuShaderConstantSet` buffer but, I think this also works on any constants defined by your Techset and GDT file too.
+
 # Constant Buffers List
-For `TOOLSGFX 0` on `gbuffer_lit.hlsl`
+From `gbuffer_lit.hlsl` for `TOOLSGFX 0` and other unknown flags
 ```HLSL
 cbuffer PerSceneConsts
 {
@@ -81,7 +84,7 @@ cbuffer PerSceneConsts
   float4 extraClipPlane1;
   float4 shaderDebug;
   uint isDepthHack;
-}
+};
 ```
 
 ```HLSL
@@ -251,7 +254,36 @@ cbuffer LightingGlobals {
   uint enableDitheredShadow;
   uint oitMaxEntries;
   uint numAttenuationVolumes;
-}
+};
+```
+```HLSL
+struct GpuShaderConstantSet
+{
+  float4 scriptVector0;
+  float4 scriptVector1;
+  float4 scriptVector2;
+  float4 scriptVector3;
+  float4 scriptVector4;
+  float4 scriptVector5;
+  float4 scriptVector6;
+  float4 scriptVector7;
+  float4 weaponParam0;
+  float4 weaponParam1;
+  float4 weaponParam2;
+  float4 weaponParam3;
+  float4 weaponParam4;
+  float4 weaponParam5;
+  float4 weaponParam6;
+  float4 weaponParam7;
+  float4 characterParam0;
+  float4 characterParam1;
+  float4 characterParam2;
+  float4 characterParam3;
+  float4 characterParam4;
+  float4 characterParam5;
+  float4 characterParam6;
+  float4 characterParam7;
+};
 ```
 Instance data
 ```HLSL
@@ -263,11 +295,11 @@ struct ModelInstanceData
   uint worldMatrix;
   uint siegeAnimStateOffset;
   uint prevFrameSiegeAnimStateOffset;
-}
+};
 
 struct GpuBoneData
 {
   float4 mat[3]
   float4 extra;
-}
+};
 ```
