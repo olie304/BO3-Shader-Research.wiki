@@ -46,71 +46,76 @@ ConstantType("propertyValue0", "propertyValue1", "propertyValue2", ...)      ???
 ### Base
 Base type, all constant types inherit these features.
 <br>**Available Properties:**
-  * tweak
+  * **tweak**
   <br>Defines a tweak to visually represent the property in the editor. ([Tweak](#tweak))
-  * value
+  * **value**
   <br>Directly sets the value to something
 ### Sampler
 Texture sampler
 <br>**Available Properties:**
-  * tile
+  * **tile**
   <br>Tiling mode (String)
-  * filter
+  * **filter**
   <br>Filtering mode (String)
-  * nobias
+  * **nobias**
   <br>Unknown (Boolean)
 ### Texture
 Texture resource
 <br>**Available Properties:**
-  * ref
+  * **ref**
   <br>Unknown (Boolean)
-  * image
+  * **image**
   <br>Image ([Image](#image))
-  * semantic
+  * **semantic**
   <br>Unknown (String)
-  * usage
+  * **usage**
   <br>Image asset type that is allowed (String)
 ### Color
 Color value
 <br>**Available Properties:**
-  * value
+  * **value**
   <br>Linear color values separated by spaces or srgb values with srgb_to_linear("1.0 0.5 0.1 1") (String)
 ### Bool
 Boolean value
 <br>**Available Properties:**
-  * value
+  * **value**
   <br>Value (Boolean)
+### uint1
+UInt value
+<br>**Available Properties:**
+  * **value**
+  <br>Value (uint)
 ### float1
 Single float
 <br>**Available Properties:**
-  * x
+  * **x**
   <br>Value (Float)
 ### float2
 2 floats
 <br>**Available Properties:**
-  * x
+  * **x**
   <br>Value (Float)
-  * y
+  * **y**
   <br>Value (Float)
 ### float3
 3 floats
 <br>**Available Properties:**
-  * x
+  * **x**
   <br>Value (Float)
-  * y
+  * **y**
   <br>Value (Float)
-  * z
+  * **z**
   <br>Value (Float)
 ### float4
 4 floats
 <br>**Available Properties:**
-  * x
+  * **x**
   <br>Value (Float)
-  * y
+  * **y**
   <br>Value (Float)
-  * z
+  * **z**
   <br>Value (Float)
-  * w
+  * **w**
   <br>Value (Float)
 ## Sub-Constant Types:
 ### Tweak()
@@ -121,17 +126,17 @@ Tweak() {}
 Tweak("Category", "Title", "Sort Index (int)") {}
 ```
 <br>**Available Properties:**
-  * category
+  * **category**
   <br>Which category to place under (String)
-  * title
+  * **title**
   <br>Display name (String)
-  * sortindex
+  * **sortindex**
   <br>Position in category to place tweak (Int)
-  * range
+  * **range**
   <br>Limits input min and max amount and increment amount. Multiple comma separated strings with floats e.x. `range = "0.0, "1.0", "0.1"` for min of 0, max of 1 and 0.1 increments.
-  * color
+  * **color**
   <br>Not sure but probably adds a color wheel (Boolean)
-  * default
+  * **default**
   <br>Default values for the tweak (String array)
   <br>Example:
   ```C++
@@ -165,11 +170,11 @@ image = Image( <colorMap05> )
 image = Image( "$default" )
 ```
 <br>**Available Properties:**
-  * map
+  * **map**
   <br>Main image path (String)
 # Techniques and Technique Templates
 Techniques are what determine which shaders are used during different lighting states. Not too sure how this works, specifically which lighting states go to what and how multiple states in one technique works...
-## Technique
+## Technique()
 ### Syntax:
 ```C++
 Technique("state1 state2 state3....")
@@ -191,18 +196,18 @@ Technique("state1 state2 state3....") : "state1 state2 state3...."    // This ei
 <br>**Available Properties:**
   * source
   <br>The base name for a shader to be used e.g. no ps or vs or anything (String)
-  * vs
+  * **vs**
   <br>The Vertex Shader (String) or (VertexShader())
-  * ps
+  * **ps**
   <br>The Pixel Shader (String) or (PixelShader())
-  * gs
+  * **gs**
   <br>The Geometry Shader (String) or (GeometryShader())
-  * defines
+  * **defines**
   <br>I think it defines preprocessor directors to compile the shader with (String array?)
   <br>Example: `defines += "GENERATE_MOTION_VECTOR"` sets the directive `GENERATE_MOTION_VECTOR`
   <br>Example: `defines = "USE_COLOR_SPEC", "USE_COLOR_TINT", "CHARACTER_CUSTOMIZATION", "NO_VERT_COLOR"`
   <br>Example: `defines = "USE_VERTCOL 1"`
-  * state
+  * **state**
   <br>Unknown. Sets the next state maybe?
   <br>Example: `state = "replace + depth"`
 ## Technique Template
@@ -233,23 +238,19 @@ ps = PixelShader()
 ```
 In this example `extracamTexture1` through 4 and `extracamSampler` are available for use in the shader.<br>
 <br>**Available Properties:**
-  * source
+  * **source**
   <br>The base name for a shader to be used e.g. no ps or vs or anything (String)
-  * defines
+  * **defines**
   <br>I think it defines preprocessor directors to compile the shader with. Not sure how it works in the context of the shader type. (String array?)
   <br>Example: `defines += "GENERATE_MOTION_VECTOR"` sets the directive `GENERATE_MOTION_VECTOR`
   <br>Example: `defines = "USE_COLOR_SPEC", "USE_COLOR_TINT", "CHARACTER_CUSTOMIZATION", "NO_VERT_COLOR"`
   <br>Example: `defines = "USE_VERTCOL 1"`
 ## VertexShader()
-  * vertexDecl
+  * **vertexDecl**
   <br>The decl name for the shader (String)
   <br>Example: `vertexDecl = "generic"`
   <br>Known decl types: generic, sky
 ## PixelShader()
-  * pixelDecl
-  <br>The decl name for the shader (String)
-  <br>Example: `pixelDecl = "generic"`
-  <br>Known decl types: generic, sky
 ## GeometryShader()
 ## ComputeShader()
 Compute shaders are in files similar to techsets called `.csdef` files. I think the only thing allowed is a `ComputeShader()` definition which behaves like and has similar properties to `VertexShader()` and `PixelShader()` but, it is not placed in a technique. Instead it inherits some properties from techniques like `defines`.
@@ -263,74 +264,114 @@ ComputeShader("shader name??")
 ```
 # States
 States seem to choose the overall rendering flags depending on the states selected
-## BlendState
+## BlendState()
 Chooses the blending flags
 <br>**Available Properties:**
-  * colorBlendFunc
-  <br>Blending function can be one of [disable, add, ] (Incomplete, needs more values)
-  * colorBlendSrc
-  <br>Blending function source, can be one of [srcAlpha, One, zero, ] (Incomplete, needs more values)
-  * colorBlendDst
-  <br>Blending function destination, can be one of [invSrcAlpha, One, Zero, ] (Incomplete, needs more values)
-  * alphaBlendFunc
-  <br>Alpha blend function, can be one of [disable, add, ] (Incomplete, needs more values)
-  * alphaBlendSrc
-  <br>Alpha blend function source, can be one of [srcAlpha, One, Zero, ] (Incomplete, needs more values)
-  * alphaBlendDst
-  <br>Alpha blend function destination, can be one of [invSrcAlpha, One, Zero, ] (Incomplete, needs more values)
-  * writeChannels
+  * **colorBlendFunc**
+  <br>Blending function can be one of [disable, add, ] (Incomplete?, needs more values)
+  * **colorBlendSrc**
+  <br>Blending function source, can be one of [srcAlpha, One, Zero, DestAlpha] (Incomplete?, needs more values)
+  * **colorBlendDst**
+  <br>Blending function destination, can be one of [invSrcAlpha, One, Zero, SrcColor, invSrc1Alpha, ] (Incomplete?, needs more values)
+  * **alphaBlendFunc**
+  <br>Alpha blend function, can be one of [disable, add, ] (Incomplete?, needs more values)
+  * **alphaBlendSrc**
+  <br>Alpha blend function source, can be one of [srcAlpha, One, Zero, DestAlpha, ] (Incomplete?, needs more values)
+  * **alphaBlendDst**
+  <br>Alpha blend function destination, can be one of [invSrcAlpha, One, Zero, SrcColor, invSrc1Alpha, ] (Incomplete?, needs more values)
+  * **writeChannels**
   <br>Channels to blend (String)
   <br>Example: `writeChannels = "rba"`
 
-## StencilState
+## StencilState()
+States for stencils
+### Syntax:
+```C++
+StencilState() {}
+StencilState("flags list") {}
+```
 <br>**Available Properties:**
-  * enable
+  * **enable**
   <br>Probably enables the stencil feature (Boolean)
-  * func
-  <br>Stencil function to use. One of [Equal, Always, ] (Incomplete, needs more values)
-  * opFail
+  * **func**
+  <br>Stencil function to use. One of [Equal, Always, NotEqual] (Incomplete, needs more values)
+  * **opFail**
   <br>Result fail. One of [Keep, Replace, ] (Incomplete, needs more values)
-  * opPass
+  * **opPass**
   <br>Result pass. One of [Keep, Replace, ] (Incomplete, needs more values)
-  * opZFail
+  * **opZFail**
   <br>Result Zfail. One of [Keep, Replace, ] (Incomplete, needs more values)
-## State
+## State()
+State contains some base properties. States also allow to have one of the other sub-state types such as BlendState() or StencilState() inside of them.
+### Syntax Example:
+```C++
+// /specialty/hud_outline_model_zonly.techsetdef
+State( "state" )
+{
+    blendState = BlendState()
+    {
+        // Replace
+        colorBlendFunc = add
+        colorBlendSrc  = One
+        colorBlendDst  = Zero
+        alphaBlendFunc = add
+        alphaBlendSrc  = One
+        alphaBlendDst  = Zero
+        writeChannels  = ""
+    }
+    depthWrite  = true
+    depthTest   = LessEqual
+    cull        = "Back"
+}
+```
 <br>**Available Properties:**
-  * cull
-  <br>Faces to cull (String) Sides: ["None", "back", "front"] (Incomplete, needs more values)
+  * **rez**
+  <br>Unknown (Boolean)
+  * **cull**
+  <br>Faces to cull (String) Sides: ["None", "back", "front"] or [None, back, front] (Incomplete, needs more values)
   <br>Example: `cull = "back"`
-  * polygonOffset
-  <br>Unknown
+  * **polygonOffset**
+  <br>Unknown (String)
   <br>Example: `polygonOffset  = "static decal"`
-  * depthTest
+  * **depthTest**
   <br>Depth test value. One of: [less, Always, Disable, LessEqual, Equal] (Incomplete, needs more values)
-  * depthWrite
+  * **depthWrite**
   <br>Turn on depth write (Boolean)
-  * stencilFront
+  * **stencilFront**
   <br>Unknown (String)
   <br>Example: `stencilFront = "write stencil"`
-  * stencilBack
+  * **stencilBack**
   <br>Unknown (String)
   <br>Example: `stencilBack = "match ref"`
-  * stencilRef
+  * **stencilRef**
   <br>Probably the stencil id (int)
+  * **wireframe**
+  <br>Unknown (Boolean)
+  * **blendState0**
+  <br>Unknown (String), Example: `blendState0 = "gbuffer albedo blend"`
+  * **blendState1**
+  <br>Unknown (String), Example: `blendState1 = "gbuffer normal gloss blend"`
+  * **blendState2**
+  <br>Unknown (String), Example: `blendState2 = "gbuffer reflectance occlusion blend"`
 # Misc
-## Globals
+## Globals()
+Globals are needed at the top of your techset in order for them to appear in the mod tools. It also provides some access to some high level properties
 <br>**Available Properties:**
-  * displayName
+  * **displayName**
   <br>Display name of material in mod tools
-  * category
+  * **category**
   <br>Category to place material under in mod tools
-  * renderFlags
-  <br>Unknown (Space separated string) or (RenderFlags())
+  * **renderFlags**
+  <br>Unknown (Space separated string) or (RenderFlags()).
   <br>Example: `renderFlags = "lit transparent distortion"`
-  * availablePrefixes
+  * **availablePrefixes**
   <br>Unknown (String)
   <br>Example: `availablePrefixes = "mc/ mcs/ wc/"`
-  * gameOnly
+  * **gameOnly**
   <br>Maybe it only allows it to be rendered in-game? (Boolean)
-## Usage
-## RenderFlags
+## Usage()
+## RenderFlags()
+Render flags probably provide a higher level way of adjusting the rendering states
 ### Syntax:
 ```C++
 RenderFlags()
@@ -346,44 +387,108 @@ RenderFlags() : "spaced list of flags"
 // e.x. renderFlags = RenderFlags() : "lit deferred opaque" { isOccluder = false }
 ```
 <br>**Known list of flags:**
+  * none
   * lit
   * deferred
+  * forward
   * semi
   * opaque
   * nocull
   * animating
   * transparent
+  * emissive
+  * sss
+  * distortion
+  * decal
+  * noduplicate
+  * fx
 
-**Available Properties:**
-  * is2D
+<br>**Available Properties:**
+  * **is2D**
   <br>Unknown (Boolean)
-  * forFX
+  * **forFX**
   <br>Unknown (Boolean)
-  * isEmissive
+  * **isEmissive**
   <br>Unknown (Boolean)
-  * isTransparent
+  * **isTransparent**
   <br>Unknown (Boolean)
-  * isOpaque
+  * **isOpaque**
   <br>Unknown (Boolean)
-  * needCurrentResolve
+  * **needCurrentResolve**
   <br>Unknown (Boolean)
-  * needCurrentDepthResolve
+  * **needCurrentDepthResolve**
   <br>Unknown (Boolean)
-  * needOpaqueResolve
+  * **needOpaqueResolve**
   <br>Unknown (Boolean)
-  * needOpaqueDepthResolve
+  * **needOpaqueDepthResolve**
   <br>Unknown (Boolean)
-  * isOccluder
+  * **isOccluder**
   <br>Unknown (Boolean)
-  * requiresPrepass
+  * **requiresPrepass**
   <br>Unknown (Boolean)
-  * castsShadows
+  * **castsShadows**
   <br>Unknown (Boolean)
-  * noDuplicate
+  * **noDuplicate**
   <br>Unknown (Boolean)
-  * postBlur
+  * **postBlur**
   <br>Unknown (Boolean)
-  * isWater
+  * **isWater**
+  <br>Unknown (Boolean)
+  * **platformOrbis**
+  <br>Unknown (Boolean)
+  * **isGbuffer**
+  <br>Unknown (Boolean)
+  * **isAnimating**
+  <br>Unknown (Boolean)
+  * **isDoubleSided**
+  <br>Unknown (Boolean)
+  * **isDecal**
+  <br>Unknown (Boolean)
+  * **isSubSurfaceScattering**
+  <br>Unknown (Boolean)
+  * **noBspCollision**
+  <br>Unknown (Boolean)
+  * **shouldSortIndices**
   <br>Unknown (Boolean)
 
-## PrimitiveType
+## PrimitiveType()
+As far as I know this is only seen at the bottom of `state.techsetdef`. No clue what it does.
+<br>**Available Properties:**
+  * **value**
+  <br>Unknown (String)
+  * **indexCount**
+  <br>Number of vertices (int)
+From `state.techsetdef`
+```C++
+PrimitiveType ("trilist")
+{
+    value = "TriList"
+    indexCount = 3
+}
+
+PrimitiveType ("patch")
+{
+    value = "Patch"
+    indexCount = 1
+}
+
+PrimitiveType ("pointlist")
+{
+    value = "PointList"
+    indexCount = 3
+}
+
+PrimitiveType ("rectlist")
+{
+    value = "RectList"
+    indexCount = 3
+}
+
+#if PLAT_ORBIS == "1" 
+PrimitiveType ("quadlist")
+{
+    value = "QuadList"
+    indexCount = 4
+}
+#endif
+```
