@@ -4,6 +4,16 @@ This page will be dedicated to identifying what the input and output parameters 
 # Game Script MapShaderConstant()
 You can actually use the [MapShaderConstant()](http://jbird632.com/index.html?functionId(825)) built-in function to set the shader contants. I see a lot of scripts set stuff in the `GpuShaderConstantSet` buffer but, I think this also works on any constants defined by your Techset and GDT file too.
 
+# Preprocessor flags
+  * TOOLSGFX
+  * USING_HLSL
+  * IS_VERTEX_SHADER
+  * IS_PIXEL_SHADER
+  * IS_GEOMETRY_SHADER
+  * IS_COMPUTE_SHADER
+  * IS_HULL_SHADER
+  * IS_DOMAIN_SHADER
+
 # Constant Buffers List
 From `gbuffer_lit.hlsl` for `TOOLSGFX 0` and other unknown flags
 ```HLSL
