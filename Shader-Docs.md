@@ -16,79 +16,79 @@ cbuffer PerSceneConsts
   row_major float4x4 inverseViewMatrix;
   row_major float4x4 inverseViewProjectionMatrix;
   float4 eyeOffset;
-  float4 adsZScale;
-  float4 hdrControl0;
-  float4 hdrControl1;
-  float4 fogColor; 
-  float4 fogConsts;
-  float4 fogConsts2; 
-  float4 fogConsts3; 
-  float4 fogConsts4; 
-  float4 fogConsts5; 
-  float4 fogConsts6; 
-  float4 fogConsts7; 
-  float4 fogConsts8; 
-  float4 fogConsts9; 
-  float3 sunFogDir;
-  float4 sunFogColor;
-  float2 sunFog; 
-  float4 zNear;
-  float3 clothPrimaryTint; 
-  float3 clothSecondaryTint; 
+  float4 adsZScale;  // Unknown
+  float4 hdrControl0; // Unknown
+  float4 hdrControl1; // Unknown
+  float4 fogColor; // Unknown Context (Global fog color?)
+  float4 fogConsts; // Unknown
+  float4 fogConsts2; // Unknown
+  float4 fogConsts3; // Unknown
+  float4 fogConsts4; // Unknown
+  float4 fogConsts5; // Unknown
+  float4 fogConsts6; // Unknown
+  float4 fogConsts7; // Unknown
+  float4 fogConsts8; // Unknown
+  float4 fogConsts9; // Unknown
+  float3 sunFogDir; // Unknown
+  float4 sunFogColor; // Unknown Context (Is this the combined sun color + global fog?)
+  float2 sunFog; // Unknown
+  float4 zNear; // Unknown Context
+  float3 clothPrimaryTint; // Unknown
+  float3 clothSecondaryTint; // Unknown
   float4 renderTargetSize; 
-  float4 upscaledTargetSize; 
-  float4 materialColor;
+  float4 upscaledTargetSize; // Unknown
+  float4 materialColor; // Unknown Context (What material does this refer to?)
   float4 cameraUp; 
   float4 cameraLook; 
   float4 cameraSide; 
   float4 cameraVelocity; 
-  float4 skyMxR; 
-  float4 skyMxG; 
-  float4 skyMxB; 
-  float4 sunMxR; 
-  float4 sunMxG; 
-  float4 sunMxB; 
-  float4 skyRotationTransition;
-  float4 debugColorOverride; 
-  float4 debugAlphaOverride; 
-  float4 debugNormalOverride;
-  float4 debugSpecularOverride;
-  float4 debugGlossOverride; 
-  float4 debugOcclusionOverride; 
-  float4 debugStreamerControl; 
-  float4 emblemLUTSelector;
-  float4 colorMatrixR; 
-  float4 colorMatrixG; 
-  float4 colorMatrixB; 
-  float4 gameTime; 
-  float4 gameTick; 
-  float4 subpixelOffset; 
+  float4 skyMxR; // Unknown
+  float4 skyMxG; // Unknown
+  float4 skyMxB; // Unknown
+  float4 sunMxR; // Unknown
+  float4 sunMxG; // Unknown
+  float4 sunMxB; // Unknown
+  float4 skyRotationTransition; // Unknown
+  float4 debugColorOverride; // Unknown, These debug things might get set by some debug commands in the console
+  float4 debugAlphaOverride; // Unknown
+  float4 debugNormalOverride; // Unknown
+  float4 debugSpecularOverride; // Unknown
+  float4 debugGlossOverride; // Unknown
+  float4 debugOcclusionOverride; // Unknown
+  float4 debugStreamerControl; // Unknown
+  float4 emblemLUTSelector; // Unknown
+  float4 colorMatrixR; // Unknown
+  float4 colorMatrixG; // Unknown
+  float4 colorMatrixB; // Unknown
+  float4 gameTime; // Unknown Quantity (Seconds, milliseconds or what?)
+  float4 gameTick; // Unknown Quantity (Is this every frame or maybe only on every client tick?)
+  float4 subpixelOffset; // Unknown
   float4 viewportDimensions; 
-  float4 viewSpaceScaleBias; 
-  float4 ui3dUVSetup0; 
-  float4 ui3dUVSetup1; 
-  float4 ui3dUVSetup2; 
-  float4 ui3dUVSetup3; 
-  float4 ui3dUVSetup4; 
-  float4 ui3dUVSetup5; 
-  float4 clipSpaceLookupScale; 
-  float4 clipSpaceLookupOffset;
-  uint4 computeSpriteControl;
-  float4 invBcTexSizes;
-  float4 invMaskTexSizes;
-  float4 relHDRExposure; 
-  uint4 triDensityFlags; 
-  float4 triDensityParams; 
-  float4 voldecalRevealTextureInfo;
-  float4 extraClipPlane0;
-  float4 extraClipPlane1;
-  float4 shaderDebug;
-  uint isDepthHack;
+  float4 viewSpaceScaleBias; // Unknown
+  float4 ui3dUVSetup0; // Unknown
+  float4 ui3dUVSetup1; // Unknown
+  float4 ui3dUVSetup2; // Unknown
+  float4 ui3dUVSetup3; // Unknown
+  float4 ui3dUVSetup4; // Unknown
+  float4 ui3dUVSetup5; // Unknown
+  float4 clipSpaceLookupScale; // Unknown
+  float4 clipSpaceLookupOffset; // Unknown
+  uint4 computeSpriteControl; // Unknown
+  float4 invBcTexSizes; // Unknown
+  float4 invMaskTexSizes; // Unknown
+  float4 relHDRExposure; // Unknown
+  uint4 triDensityFlags; // Unknown, These might be also for debug commands, also maybe some rendering modes in APE and Radiant
+  float4 triDensityParams; // Unknown
+  float4 voldecalRevealTextureInfo; // Unknown
+  float4 extraClipPlane0; // Unknown
+  float4 extraClipPlane1; // Unknown
+  float4 shaderDebug; // Unknown
+  uint isDepthHack; // Unknown
 };
 ```
 
 ```HLSL
-cbuffer LightingGlobals {
+cbuffer LightingGlobals { // Unknown Context for a lot of this stuff, I think I tried to get it to work for something but wasn't getting expected results.
   uint numLights;
   uint numRefProbes;
   uint numRefProbeBlends;
@@ -257,7 +257,7 @@ cbuffer LightingGlobals {
 };
 ```
 ```HLSL
-struct GpuShaderConstantSet
+struct GpuShaderConstantSet  // I think these are values defined by game scripts
 {
   float4 scriptVector0;
   float4 scriptVector1;
@@ -289,17 +289,17 @@ Instance data
 ```HLSL
 struct ModelInstanceData
 {
-  uint boneArrayIndex;
-  uint shaderConstantSet;
-  uint flagsAndPrevFrameIndex;
+  uint boneArrayIndex;  // Something to do with animation maybe?
+  uint shaderConstantSet; // This seems to be treated as a quantity
+  uint flagsAndPrevFrameIndex; // Unknown
   uint worldMatrix;
-  uint siegeAnimStateOffset;
-  uint prevFrameSiegeAnimStateOffset;
+  uint siegeAnimStateOffset; // Unknown
+  uint prevFrameSiegeAnimStateOffset; // Unknown
 };
 
 struct GpuBoneData
 {
-  float4 mat[3]
-  float4 extra;
+  float4 mat[3] // Unknown
+  float4 extra; // Unknown
 };
 ```
