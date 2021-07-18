@@ -11,6 +11,7 @@
     * [PixelShader()](#pixelshader)
     * [GeometryShader()](#geometryshader)
     * [ComputeShader()](#computeshader)
+    * ['Code' Resources](#code-resources)
   * [States](#states)
     * [BlendState()](#blendstate)
     * [StencilState()](#stencilstate)
@@ -106,11 +107,43 @@ Boolean value
 <br>**Available Properties:**
   * **value**
   <br>Value (Boolean)
-### uint1
-UInt value
+### Int
+Int value
 <br>**Available Properties:**
   * **value**
-  <br>Value (uint)
+  <br>Value (Integer)
+### uint1
+Single uint
+<br>**Available Properties:**
+  * **value**
+  <br>Value (UInt)
+### uint2
+2 uints
+<br>**Available Properties:**
+  * **x**
+  <br>Value (UInt)
+  * **y**
+  <br>Value (UInt)
+### uint3
+3 uints
+<br>**Available Properties:**
+  * **x**
+  <br>Value (UInt)
+  * **y**
+  <br>Value (UInt)
+  * **z**
+  <br>Value (UInt)
+### uint4
+4 uints
+<br>**Available Properties:**
+  * **x**
+  <br>Value (UInt)
+  * **y**
+  <br>Value (UInt)
+  * **z**
+  <br>Value (UInt)
+  * **w**
+  <br>Value (UInt)
 ### float1
 Single float
 <br>**Available Properties:**
@@ -278,6 +311,9 @@ In this example `extracamTexture1` through 4 and `extracamSampler` are available
   <br>Known decl types: generic, sky
 ## PixelShader()
 ## GeometryShader()
+## LocalShader()
+## HullShader()
+## DomainShader()
 ## ComputeShader()
 Compute shaders are in files similar to techsets called `.csdef` files. I think the only thing allowed is a `ComputeShader()` definition which behaves like and has similar properties to `VertexShader()` and `PixelShader()` but, it is not placed in a technique. Instead it inherits some properties from techniques like `defines`.
 ### Syntax:
@@ -288,6 +324,12 @@ ComputeShader("shader name??")
     defines = ....
 }
 ```
+## 'Code' Resources
+I think code resources are references to abstract resources in the game i.e. ones that are created at runtime. These are specified in the Technique's shader definition like in the `extracam_base` example above.
+### CodeTexture()
+An example of this is the extra cam CodeTexture which is treated as a texture but is actually the output of a camera in memory and is constantly updated. If you are familiar with Unity, a CodeTexture here would be like a [Render Texture](https://docs.unity3d.com/Manual/class-RenderTexture.html).
+### CodeBuffer()
+Could not find any examples of this in use so I have no clue how it works.
 # States
 States seem to choose the overall rendering flags depending on the states selected
 ## BlendState()
@@ -379,6 +421,16 @@ State( "state" )
   <br>Unknown (String), Example: `blendState1 = "gbuffer normal gloss blend"`
   * **blendState2**
   <br>Unknown (String), Example: `blendState2 = "gbuffer reflectance occlusion blend"`
+  * **blendState3**
+  <br>Unknown (String)
+  * **blendState4**
+  <br>Unknown (String)
+  * **blendState5**
+  <br>Unknown (String)
+  * **blendState6**
+  <br>Unknown (String)
+  * **blendState7**
+  <br>Unknown (String)
 # Misc
 ## Globals()
 Globals are needed at the top of your techset in order for them to appear in the mod tools. It also provides some access to some high level properties
