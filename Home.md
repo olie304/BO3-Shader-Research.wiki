@@ -1,5 +1,8 @@
-For more information on the the actual components, materials and fields used in COD shaders go to [xoxor4d's wiki](https://xoxor4d.github.io/tutorials/hlsl-intro/). It details things for COD4, so most examples and instructions will not match BO3 but there is a lot of good information.
+For more information on the the actual components, materials and fields used in COD shaders go to [xoxor4d's wiki](https://xoxor4d.github.io/tutorials/hlsl-intro/). It details things for COD4, so most examples and instructions will not match BO3 but there is a lot of good information. You should also check out [Scobalula's work](https://github.com/Scobalula/BlackOpsIIIShaderRepository) on shaders as well (although I plan to add most of it to this repo so it is more complete)
 
 I will be adding examples, tools and reversed shaders to [the repo](https://github.com/olie304/BO3-Shader-Research). There is already a basic example if you would like to skip the guide and just try out some stuff. It is just a drag and drop, the texture in Radiant is called 'example_material'.
 
 Contributions, corrections and further research as well as adding anything you know is very much appreciated!
+
+Special thanks to:
+  * [alexisloic21](https://github.com/Alexisloic21) - Contributing decompiled and reversed shaders
