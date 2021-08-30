@@ -71,7 +71,7 @@ cbuffer PerSceneConsts
   float4 colorMatrixG; // Unknown
   float4 colorMatrixB; // Unknown
   float4 gameTime; // x = Cos(Time), y = Sin(Time) (X and Y might be flipped idk), z = Counts to one sec and resets. w = Time since level load in secs
-  float4 gameTick; // Unknown Quantities. This one updates faster than a frame so it is hard to see what is going on. x goes btwn 0 and 1.0999, y goes btwn 1.0999 and -1.0999, z seems to be always 0, w goes btwn 0 and PI. When Y is equal to X when X is not 0. Not affected by timescale.
+  float4 gameTick; // Unknown Quantities. This one updates faster than a frame so it is hard to see what is going on. x goes btwn 0 and 1.0999, y goes btwn 1.0999 and -1.0999, z seems to be always 0, w goes btwn 0 and PI. Y is equal to X when X is not 0. Not affected by timescale.
   float4 subpixelOffset; // Unknown
   float4 viewportDimensions; // Does not work on 2D shaders (Not tested on 3D)
   float4 viewSpaceScaleBias; // Unknown
