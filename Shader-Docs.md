@@ -19,7 +19,7 @@ From `gbuffer_lit.hlsl` for `TOOLSGFX 0` and other unknown flags
 ```HLSL
 cbuffer PerSceneConsts
 {
-  row_major float4x4 projectionMatrix; 
+  row_major float4x4 projectionMatrix; // Does not work on 2D shaders (Not tested on 3D)
   row_major float4x4 viewMatrix; 
   row_major float4x4 viewProjectionMatrix; 
   row_major float4x4 inverseProjectionMatrix;
@@ -49,7 +49,7 @@ cbuffer PerSceneConsts
   float4 upscaledTargetSize; // Unknown
   float4 materialColor; // Unknown Context (What material does this refer to?)
   float4 cameraUp; 
-  float4 cameraLook; 
+  float4 cameraLook; // Does not work on 2D shaders (Not tested on 3D)
   float4 cameraSide; 
   float4 cameraVelocity; 
   float4 skyMxR; // Unknown
@@ -70,10 +70,10 @@ cbuffer PerSceneConsts
   float4 colorMatrixR; // Unknown
   float4 colorMatrixG; // Unknown
   float4 colorMatrixB; // Unknown
-  float4 gameTime; // Unknown Quantity (Seconds, milliseconds or what?)
-  float4 gameTick; // Unknown Quantity (Is this every frame or maybe only on every client tick?)
+  float4 gameTime; x = Cos(Time), y = Sin(Time) (X and Y might be flipped idk), z = Counts to one sec and resets. w = Time since level load in secs
+  float4 gameTick; // Unknown Quantities. This one updates faster than a frame so it is hard to see what is going on. x goes btwn 0 and 1.0999, y goes btwn 1.0999 and -1.0999, z seems to be always 0, w goes btwn 0 and PI. When Y is equal to X when X is not 0. Not affected by timescale.
   float4 subpixelOffset; // Unknown
-  float4 viewportDimensions; 
+  float4 viewportDimensions; // Does not work on 2D shaders (Not tested on 3D)
   float4 viewSpaceScaleBias; // Unknown
   float4 ui3dUVSetup0; // Unknown
   float4 ui3dUVSetup1; // Unknown
