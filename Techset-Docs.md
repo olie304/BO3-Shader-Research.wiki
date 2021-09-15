@@ -269,6 +269,8 @@ Technique("state1 state2 state3....") : "state1 state2 state3...."    // This ei
   * **state**
   <br>Unknown. Sets the next state maybe?
   <br>Example: `state = "replace + depth"`
+  * **pragmas**
+  <br>Unknown. Sets pragmas for the shader. No examples of it being used.
 ## Technique Template
 Not sure what this is used for but it seems to have the same syntax and properties as Techniques. Just it is called `TechniqueTemplate`
 # Shaders
@@ -443,10 +445,17 @@ Globals are needed at the top of your techset in order for them to appear in the
   <br>Unknown (Space separated string) or ([RenderFlags()](#renderflags)).
   <br>Example: `renderFlags = "lit transparent distortion"`
   * **availablePrefixes**
-  <br>Unknown (String)
+  <br>Unknown, something to do with material type (String)
   <br>Example: `availablePrefixes = "mc/ mcs/ wc/"`
+  <br>Full list: mc/, mcs/, wc/, vd/, vdd/, ei/, el/, ec/ (the / is also interchangeable with _)
   * **gameOnly**
-  <br>Maybe it only allows it to be rendered in-game? (Boolean)
+  <br>Only allows it to be rendered in-game (Boolean)
+  * **radiantOnly**
+  <br>Only allows it to be rendered in mod tools (Boolean)
+  * **deprecated**
+  <br>Unknown (Boolean)
+  * **url**
+  <br>Unknown (String)
 ## Usage()
 Not sure what Usage does or how it works. It must be specifying what types of texture maps are needed to something.
 <br>**Available Properties:**
