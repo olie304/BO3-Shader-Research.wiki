@@ -19,7 +19,7 @@ From `gbuffer_lit.hlsl` for `TOOLSGFX 0` and other unknown flags
 ```HLSL
 cbuffer PerSceneConsts
 {
-  row_major float4x4 projectionMatrix; // Does not work on 2D shaders (Not tested on 3D)
+  row_major float4x4 projectionMatrix; // Does not work on 2D shaders
   row_major float4x4 viewMatrix; 
   row_major float4x4 viewProjectionMatrix; 
   row_major float4x4 inverseProjectionMatrix;
