@@ -72,6 +72,8 @@ r2.x = cmp(v5.x != 0.000000);
 ```
 is replaced with:
 `if (v5.x != 0.000000)`
+NOTE:
+operations such as `r3.xy = cmp(r0.zx >= r1.yx)` are evaluated for each component!
 
 ### Step 6: Compiling and fixing errors
 Try to compile the shader and see if there are any errors (See techset tutorial to compile). Very rarely are there still syntax errors or commands that were not translated over from asm but, if you run into that refer to https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx9-graphics-reference-asm to help you find the equivalent HLSL commands.<br>
