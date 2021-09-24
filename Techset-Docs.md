@@ -262,10 +262,11 @@ Technique("state1 state2 state3....") : "state1 state2 state3...."    // This ei
   * **gs**
   <br>The Geometry Shader (String) or ([GeometryShader()](#geometryshader))
   * **defines**
-  <br>I think it defines preprocessor directors to compile the shader with (String array?)
+  <br>Defines preprocessor directors to compile the shader with (String array)
   <br>Example: `defines += "GENERATE_MOTION_VECTOR"` sets the directive `GENERATE_MOTION_VECTOR`
   <br>Example: `defines = "USE_COLOR_SPEC", "USE_COLOR_TINT", "CHARACTER_CUSTOMIZATION", "NO_VERT_COLOR"`
   <br>Example: `defines = "USE_VERTCOL 1"`
+  <br>NOTE: Modifying the defines will change the shader that mod tools looks for when compiling. This is important for an example, if you change the defines on a base-game shader that you do not posses and there is not a compiled version of it for the defines in the shader cache, then the mod tools will say that it could not find the shader.
   * **state**
   <br>Unknown. Sets the next state maybe?
   <br>Example: `state = "replace + depth"`
@@ -306,6 +307,7 @@ In this example `extracamTexture1` through 4 and `extracamSampler` are available
   <br>Example: `defines += "GENERATE_MOTION_VECTOR"` sets the directive `GENERATE_MOTION_VECTOR`
   <br>Example: `defines = "USE_COLOR_SPEC", "USE_COLOR_TINT", "CHARACTER_CUSTOMIZATION", "NO_VERT_COLOR"`
   <br>Example: `defines = "USE_VERTCOL 1"`
+  <br>NOTE: Modifying the defines will change the shader that mod tools looks for when compiling. This is important for an example, if you change the defines on a base-game shader that you do not posses and there is not a compiled version of it for the defines in the shader cache, then the mod tools will say that it could not find the shader.
 ## VertexShader()
   * **vertexDecl**
   <br>The decl name for the shader (String)
