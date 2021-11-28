@@ -6,6 +6,7 @@ Contributions, corrections and further research as well as adding anything you k
 
 ### Current priorities/todo:
   * Update explanation of certain things in techset docs
+  * Update mod tools and include docs
   * Add more to info shader docs
   * Fast file research
     * Write script for extracting techsets and shaders
