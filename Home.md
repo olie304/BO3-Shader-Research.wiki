@@ -4,5 +4,19 @@ I will be adding examples, tools and reversed shaders to [the repo](https://gith
 
 Contributions, corrections and further research as well as adding anything you know is very much appreciated!
 
-Special thanks to:
+### Current priorities/todo:
+  * Update explanation of certain things in techset docs
+  * Add more to info shader docs
+  * Fast file research
+    * Write script for extracting techsets and shaders
+    * Research and write docs on binary techset and material data
+    * Figure out how the game determines which shader to use on certain surfaces
+  * Research more about physical rendering process
+    * What do render flags and material types really do?
+    * How does the game determine the render queue order?
+    * What determines if stencil states are used?
+    * What determines which code and constant buffer resources are used?
+
+
+### Special thanks to:
   * [alexisloic21](https://github.com/Alexisloic21) - Contributing decompiled and reversed shaders
